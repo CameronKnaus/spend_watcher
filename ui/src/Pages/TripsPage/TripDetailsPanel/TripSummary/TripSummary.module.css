@@ -1,0 +1,20 @@
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background-color: var(--token-color-background-secondary);
+  list-style: none;
+}
+
+.categoryRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-body-small);
+}
+
+.categoryLabel {
+  flex-grow: 1;
+}

@@ -11,6 +11,8 @@
 
 .detailsContainer {
   flex-basis: 100%;
+  /* Flex items won't shrink below their content by default, so a long note would widen the row instead of truncating */
+  min-width: 0;
 }
 
 .primaryRow {
@@ -22,6 +24,7 @@
 
 .dataRow {
   display: flex;
+  column-gap: 8px;
   justify-content: space-between;
   align-items: center;
 }
@@ -33,6 +36,10 @@
   text-align: left;
   color: var(--token-color-text-subdued);
   font-size: var(--font-caption);
+}
+
+.secondaryLabel {
+  flex-shrink: 0;
 }
 
 .chevron {

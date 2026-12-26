@@ -4,7 +4,7 @@
 
 SpendWatcher is a personal spending and savings tracker with a React SPA front end and an oRPC API. The Trips feature lives at /trips and lets users create, view, edit, and delete trips, then link discretionary expense transactions to a trip so those costs are grouped and totalled under it.
 
-Each trip card on the list page shows the trip name, date range, and four cost-total data points (Airfare, Lodging, Discretionary, Total). Clicking "Details" opens a SlideUpPanel that shows the same date range, a "Linked transactions" list (empty-state info alert when none exist, rows when linked), and two action buttons: Close and Edit trip details. The edit form contains the same three fields as the add form (trip name, start date, end date) plus a "Permanently delete this trip" button that triggers a speed-bump confirmation before deletion.
+Each trip card on the list page shows the trip name, date range, and four cost-total data points (Airfare, Lodging, Discretionary, Total). Clicking "Details" opens a SlideUpPanel that shows the same date range under a "Dates:" label, two tabs, and two action buttons: Close and Edit trip details. The default "Summary" tab lists each category linked to the trip with its total, highest first. The "Transactions" tab shows the "Linked transactions" list. Both show an empty-state info alert when nothing is linked. The edit form contains the same three fields as the add form (trip name, start date, end date) plus a "Permanently delete this trip" button that triggers a speed-bump confirmation before deletion.
 
 Linking an expense to a trip is done through the "Log expense" form on the Dashboard (or the edit-expense form reachable by tapping any transaction). The form contains a "Linked Trip" filterable-select field. When a trip is active (today falls within its date range) the form auto-populates that field and shows an info notice naming the active trip.
 
@@ -164,7 +164,7 @@ Key constraints sourced from the code:
 
 **Seed:** `tests/seed.spec.ts`
 
-#### 4.1. Opening trip details shows date range and empty linked transactions state
+#### 4.1. Opening trip details shows date range and empty state on both tabs
 
 **File:** `tests/trips/trip-details-empty-state.spec.ts`
 
@@ -172,11 +172,13 @@ Key constraints sourced from the code:
   1. Navigate to /trips.
   2. Click the 'Details' button on the 'Test Trip' card.
     - expect: A SlideUpPanel slides up with the title 'Test Trip'.
-    - expect: The panel displays the trip's date range label.
-    - expect: A 'Linked transactions' section heading is visible.
+    - expect: The panel displays 'Dates:' followed by the trip's date range label.
+    - expect: The 'Summary' tab is selected, with a 'Transactions' tab beside it.
     - expect: An info-variant alert message is shown with a title matching the empty-state copy (e.g., 'This trip has no linked transactions yet').
     - expect: The alert message body contains guidance such as 'Add transactions to this trip to see them here.'
-  3. Verify the panel footer contains 'Close' and 'Edit trip details' buttons.
+  3. Click the 'Transactions' tab.
+    - expect: A 'Linked transactions' section heading is visible above the same empty-state alert.
+  4. Verify the panel footer contains 'Close' and 'Edit trip details' buttons.
     - expect: 'Close' button is visible.
     - expect: 'Edit trip details' button is visible.
 
@@ -190,6 +192,18 @@ Key constraints sourced from the code:
   2. Click the 'Close' button.
     - expect: The panel closes.
     - expect: The user is back on the /trips page with the trip cards list visible.
+
+#### 4.3. Summary totals each category and long notes never make the transactions scroll sideways
+
+**File:** `tests/trips/trip-details-tabs.spec.ts`
+
+**Steps:**
+  1. Link three expenses to 'Test Trip': two 'Dining out' ($40 with a 60-character note, and $22.50) and one 'Airfare' ($310).
+  2. Navigate to /trips and click 'Details' on the 'Test Trip' card.
+    - expect: The 'Summary' tab lists 'Airfare' -$310.00, then 'Dining out' -$62.50.
+  3. Click the 'Transactions' tab.
+    - expect: Three transaction rows are listed.
+    - expect: The long note is cut short, its amount stays visible, and the panel does not scroll horizontally.
 
 ### 5. Edit Trip — Happy Path
 
@@ -313,11 +327,12 @@ Key constraints sourced from the code:
     - expect: No error occurs.
   9. Navigate to /trips.
   10. Click 'Details' on the 'Test Trip' card.
-    - expect: The 'Test Trip' details panel opens.
+    - expect: The 'Test Trip' details panel opens on the 'Summary' tab, which shows 'Other' with -$50.00.
+  11. Click the 'Transactions' tab.
     - expect: The 'Linked transactions' section now shows one transaction row.
     - expect: The transaction row displays the category icon for 'Other', the note 'Souvenir', the amount '$50', and a date label.
     - expect: The empty-state alert ('This trip has no linked transactions yet') is no longer shown.
-  11. Verify the cost totals on the 'Test Trip' card have updated.
+  12. Verify the cost totals on the 'Test Trip' card have updated.
     - expect: Close the panel.
     - expect: The 'Test Trip' card's 'Discretionary' data point now shows -$50 (or $50 formatted as a loss/spend).
     - expect: The 'Total' data point also reflects -$50.
@@ -367,7 +382,7 @@ Key constraints sourced from the code:
     - expect: Panel closes.
   2. Click 'Log expense' again. Enter amount '75', category 'Other', note 'Museum', link to 'Test Trip', and submit.
     - expect: Panel closes.
-  3. Navigate to /trips and click 'Details' on 'Test Trip'.
+  3. Navigate to /trips, click 'Details' on 'Test Trip', and click the 'Transactions' tab.
     - expect: The linked transactions list shows two transaction rows: 'Dinner' ($100) and 'Museum' ($75).
   4. Close the panel and inspect the trip card.
     - expect: The 'Discretionary' data point shows -$175.
@@ -380,7 +395,7 @@ Key constraints sourced from the code:
 **Steps:**
   1. Navigate to /dashboard and click 'Log expense'. Enter amount '40', category 'Other', link to 'Test Trip', and submit.
     - expect: Panel closes.
-  2. Navigate to /trips and confirm the 'Test Trip' details panel shows one linked transaction row for the $40 expense.
+  2. Navigate to /trips and confirm the 'Transactions' tab of the 'Test Trip' details panel shows one linked transaction row for the $40 expense.
     - expect: One transaction row is visible.
   3. Click the $40 transaction row in the trip details panel to open the edit-expense form.
     - expect: The 'Edit expense' form opens (in-panel, within the trip details SlideUpPanel).
