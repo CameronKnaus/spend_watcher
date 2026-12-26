@@ -32,7 +32,7 @@ export default function InteractiveRow({
             <span>{primaryDataPoint}</span>
           </div>
           <div className={styles.dataRow}>
-            {secondaryLabel && <div className={styles.secondaryRow}>{secondaryLabel}</div>}
+            {secondaryLabel && <div className={clsx(styles.secondaryRow, styles.secondaryLabel)}>{secondaryLabel}</div>}
             {secondaryDataPoint && <div className={styles.secondaryRow}>{secondaryDataPoint}</div>}
           </div>
         </div>
