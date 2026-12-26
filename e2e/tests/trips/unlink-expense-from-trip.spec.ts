@@ -33,6 +33,7 @@ test.describe('Linking an Expense to a Trip', () => {
     await expect(page.getByRole('heading', { name: 'Test Trip' }).first()).toBeVisible();
 
     // The Souvenir transaction row is visible in linked transactions.
+    await page.getByRole('tab', { name: 'Transactions' }).click();
     const transactionRow = page.getByRole('button', { name: /Other -\$50\.00.*Souvenir/ });
     await expect(transactionRow).toBeVisible();
 

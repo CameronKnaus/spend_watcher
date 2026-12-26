@@ -1,6 +1,10 @@
+.datesHeading {
+  font-size: var(--font-body-small);
+  color: var(--token-color-text-subdued);
+}
+
 .dateLabel {
   font-size: var(--font-heading-small);
   font-weight: var(--font-weight-medium);
   margin-bottom: 24px;
-  text-align: center;
 }

@@ -45,7 +45,11 @@ test.describe('Linking an Expense to a Trip', () => {
     await page.getByRole('button', { name: 'Details' }).click();
     await expect(page.getByRole('heading', { name: 'Test Trip' }).first()).toBeVisible();
 
-    // The 'Linked transactions' section shows one transaction row for the Souvenir expense
+    // The panel opens on the 'Summary' tab, which totals the new expense under its category
+    await expect(page.getByRole('dialog').getByRole('listitem')).toHaveText(/Other\s*-\$50\.00/);
+
+    // The 'Transactions' tab shows one transaction row for the Souvenir expense
+    await page.getByRole('tab', { name: 'Transactions' }).click();
     await expect(page.getByRole('button', { name: /Other -\$50\.00.*Souvenir/ })).toBeVisible();
 
     // The empty-state alert is no longer shown

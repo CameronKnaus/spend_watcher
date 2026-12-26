@@ -1,0 +1,30 @@
+.tabList {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 16px;
+  padding: 2px;
+  border-radius: 8px;
+  background-color: var(--theme-color-neutral-700);
+}
+
+.tab {
+  flex: 1;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: var(--font-body-small);
+  font-weight: var(--font-weight-medium);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.selectedTab {
+  background-color: var(--token-button-primary-color);
+  color: var(--theme-color-neutral-1000);
+  font-weight: var(--font-weight-semi-bold);
+}
+
+/* A clicked tab stays on screen, so the global focus ring would linger on it. Keyboard focus still shows it. */
+.tab:focus:not(:focus-visible) {
+  outline: none;
+}
